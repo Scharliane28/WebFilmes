@@ -1,0 +1,20 @@
+@using WebFilmes.ViewModels
+@model FilmeViewModel
+
+@{
+    ViewData["Title"] = "Excluir filme";
+}
+
+<div class="form-page">
+    <a asp-action="Index" class="back-link">← Voltar ao catálogo</a>
+    <div class="delete-card">
+        <p class="eyebrow">CONFIRMAÇÃO</p>
+        <h1>Excluir filme</h1>
+        <p>Tem certeza de que deseja excluir <strong>@Model.Titulo</strong>? Esta ação não pode ser desfeita.</p>
+        <form asp-action="Excluir" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Sim, excluir</button>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancelar</a>
+        </form>
+    </div>
+</div>
